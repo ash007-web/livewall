@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "@fontsource/archivo-black/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f8f7f5;
+    color: #171717;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
+}
+
+.font-grotesk {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Subtle Swiss editorial gradient mesh */
+.editorial-mesh {
+  background-color: #f8f7f5;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(237, 233, 244, 0.95) 0px, transparent 52%),
+    radial-gradient(at 72% 82%, rgba(237, 233, 244, 0.75) 0px, transparent 48%),
+    radial-gradient(at 45% 40%, rgba(112, 59, 241, 0.04) 0px, transparent 55%);
+}
+
+/* Bold electric-violet architectural panel with diagonal Swiss cut */
+.violet-panel {
+  background: linear-gradient(155deg, #703bf1 0%, #5422c1 100%);
+  clip-path: polygon(28px 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+@media (min-width: 2560px) {
+  .violet-panel {
+    clip-path: polygon(52px 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+/* Subtle hairline bevel for restrained skeuomorphic depth */
+.hairline-inset {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-in {
+  animation: editorialFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

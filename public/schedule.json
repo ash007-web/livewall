@@ -1,0 +1,335 @@
+{
+  "courseCode": "24INMCAR392",
+  "courseTitle": "MINI PROJECT 01",
+  "program": "INMCA 2024–2029",
+  "semester": "SEMESTER 06",
+  "institution": "Amal Jyothi College of Engineering",
+  "timezone": "Asia/Kolkata",
+  "projectStartDate": "2026-12-01",
+  "mandatoryCompletionDate": "2027-03-15",
+  "finalSubmissionDate": "2027-04-08",
+  "phases": [
+    {
+      "id": "phase-1-inception",
+      "name": "Phase 1: Topic Selection & Synopsis",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-22",
+      "activities": [
+        "Project commencement & team formation",
+        "Problem statement identification & literature survey",
+        "Synopsis preparation & guide consultation"
+      ],
+      "submissionRequirements": [
+        "Project Synopsis Document",
+        "Synopsis Evaluation Presentation"
+      ],
+      "scheduledCompletionTarget": 0
+    },
+    {
+      "id": "phase-2-foundation",
+      "name": "Phase 2: UML Diagrams, User Stories & Figma",
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-04",
+      "activities": [
+        "UML diagrams & user story mapping",
+        "Figma UI/UX wireframes & prototype design",
+        "System architecture & database schema design"
+      ],
+      "submissionRequirements": [
+        "Basic UI Completion (08 Jan 2027)",
+        "Scrum Review 1 (12 Jan 2027)",
+        "25% Module Completion (18 Jan 2027)"
+      ],
+      "scheduledCompletionTarget": 25
+    },
+    {
+      "id": "phase-3-core-dev",
+      "name": "Phase 3: Core Development & Interim Review",
+      "startDate": "2027-01-19",
+      "endDate": "2027-02-09",
+      "activities": [
+        "Iterative backend & frontend feature implementation",
+        "Scrum Review 2 & 40% milestone check",
+        "Interim Evaluation preparation & demo"
+      ],
+      "submissionRequirements": [
+        "35% Completion Target (25 Jan)",
+        "Scrum Review 2 — 40% (27 Jan)",
+        "45% & 55% Targets (01 & 08 Feb)",
+        "Interim Evaluation (05–09 Feb)"
+      ],
+      "scheduledCompletionTarget": 55
+    },
+    {
+      "id": "phase-4-integration",
+      "name": "Phase 4: Feature Integration & Testing",
+      "startDate": "2027-02-10",
+      "endDate": "2027-03-02",
+      "activities": [
+        "API integration, testing & bug fixing",
+        "Scrum Review 3 (75%) & Scrum Review 4 (85%)",
+        "Performance tuning & edge-case handling"
+      ],
+      "submissionRequirements": [
+        "65% Completion Target (15 Feb)",
+        "Scrum Review 3 — 75% (22 Feb)",
+        "85% Target & Scrum Review 4 (01–02 Mar)"
+      ],
+      "scheduledCompletionTarget": 85
+    },
+    {
+      "id": "phase-5-finalization",
+      "name": "Phase 5: Finalization & Mandatory Completion",
+      "startDate": "2027-03-03",
+      "endDate": "2027-03-15",
+      "activities": [
+        "Final feature freeze & end-to-end verification",
+        "Deployment readiness & user manual drafting",
+        "Scrum Review 5 (100% completion)"
+      ],
+      "submissionRequirements": [
+        "95% Completion Target (08 Mar)",
+        "Scrum Review 5 — 100% Mandatory Completion (15 Mar)"
+      ],
+      "scheduledCompletionTarget": 100
+    },
+    {
+      "id": "phase-6-evaluation",
+      "name": "Phase 6: Evaluations & Final Documentation",
+      "startDate": "2027-03-16",
+      "endDate": "2027-04-08",
+      "activities": [
+        "Guide evaluation & guide presentation",
+        "Final internal evaluation & viva voce",
+        "Final bound report & documentation submission"
+      ],
+      "submissionRequirements": [
+        "Guide Evaluation (16–22 Mar)",
+        "Guide Presentation (23 Mar)",
+        "Final Internal Evaluation (29 Mar–01 Apr)",
+        "Final Document Submission (05–08 Apr)"
+      ],
+      "scheduledCompletionTarget": 100
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-commencement",
+      "title": "Project Commencement",
+      "category": "milestone",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-01",
+      "activities": ["Official start of Mini Project 1 (24INMCAR392)"],
+      "submissionRequirements": ["Team registration & topic ideation"],
+      "scheduledCompletionTarget": 0,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-synopsis-eval",
+      "title": "Synopsis Evaluation",
+      "category": "evaluation",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-22",
+      "activities": ["Present problem statement, objectives & proposed architecture"],
+      "submissionRequirements": ["Signed Synopsis Document"],
+      "scheduledCompletionTarget": 0,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-basic-ui",
+      "title": "Basic UI Completion",
+      "category": "milestone",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "activities": ["Complete core UI screens and navigation flow"],
+      "submissionRequirements": ["UI Prototype Walkthrough"],
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-scrum-1",
+      "title": "Scrum Review 1",
+      "category": "scrum_review",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-12",
+      "activities": ["First official Scrum sprint review with guide"],
+      "submissionRequirements": ["Scrum Register Log & Sprint 1 Demo"],
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-target-25",
+      "title": "25% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-01-18",
+      "endDate": "2027-01-18",
+      "activities": ["Complete 25% of planned project modules"],
+      "submissionRequirements": ["Progress update in Scrum Register"],
+      "scheduledCompletionTarget": 25,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-target-35",
+      "title": "35% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-25",
+      "activities": ["Complete 35% of planned project modules"],
+      "submissionRequirements": ["Progress update in Scrum Register"],
+      "scheduledCompletionTarget": 35,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-scrum-2",
+      "title": "Scrum Review 2 (40%)",
+      "category": "scrum_review",
+      "startDate": "2027-01-27",
+      "endDate": "2027-01-27",
+      "activities": ["Second official Scrum review verifying 40% completion"],
+      "submissionRequirements": ["Scrum Register Log & 40% Module Demo"],
+      "scheduledCompletionTarget": 40,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-target-45",
+      "title": "45% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-01",
+      "activities": ["Complete 45% of planned project modules"],
+      "submissionRequirements": ["Progress update in Scrum Register"],
+      "scheduledCompletionTarget": 45,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-interim-eval",
+      "title": "Interim Evaluation",
+      "category": "evaluation",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-09",
+      "activities": ["Mid-semester panel evaluation of working modules"],
+      "submissionRequirements": ["Interim Progress Report & Live Demo"],
+      "scheduledCompletionTarget": 55,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-target-55",
+      "title": "55% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-02-08",
+      "endDate": "2027-02-08",
+      "activities": ["Complete 55% of planned project modules"],
+      "submissionRequirements": ["Progress update in Scrum Register"],
+      "scheduledCompletionTarget": 55,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-target-65",
+      "title": "65% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-02-15",
+      "endDate": "2027-02-15",
+      "activities": ["Complete 65% of planned project modules"],
+      "submissionRequirements": ["Progress update in Scrum Register"],
+      "scheduledCompletionTarget": 65,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-scrum-3",
+      "title": "Scrum Review 3 (75%)",
+      "category": "scrum_review",
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-22",
+      "activities": ["Third official Scrum review verifying 75% completion"],
+      "submissionRequirements": ["Scrum Register Log & 75% Module Demo"],
+      "scheduledCompletionTarget": 75,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-target-85",
+      "title": "85% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-01",
+      "activities": ["Complete 85% of planned project modules"],
+      "submissionRequirements": ["Progress update in Scrum Register"],
+      "scheduledCompletionTarget": 85,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-scrum-4",
+      "title": "Scrum Review 4 (85%)",
+      "category": "scrum_review",
+      "startDate": "2027-03-02",
+      "endDate": "2027-03-02",
+      "activities": ["Fourth official Scrum review verifying 85% completion"],
+      "submissionRequirements": ["Scrum Register Log & 85% Module Demo"],
+      "scheduledCompletionTarget": 85,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-target-95",
+      "title": "95% Completion Target",
+      "category": "milestone",
+      "startDate": "2027-03-08",
+      "endDate": "2027-03-08",
+      "activities": ["Complete 95% of planned project modules"],
+      "submissionRequirements": ["Pre-final testing & bug fixes"],
+      "scheduledCompletionTarget": 95,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-scrum-5",
+      "title": "Scrum Review 5 (100%)",
+      "category": "scrum_review",
+      "startDate": "2027-03-15",
+      "endDate": "2027-03-15",
+      "activities": ["Mandatory 100% development completion & final Scrum sign-off"],
+      "submissionRequirements": ["Complete Working Application & Scrum Register"],
+      "scheduledCompletionTarget": 100,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-guide-eval",
+      "title": "Guide Evaluation",
+      "category": "evaluation",
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-22",
+      "activities": ["Detailed project assessment by respective project guide"],
+      "submissionRequirements": ["Full Codebase & Draft Project Report"],
+      "scheduledCompletionTarget": 100,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-guide-pres",
+      "title": "Guide Presentation",
+      "category": "evaluation",
+      "startDate": "2027-03-23",
+      "endDate": "2027-03-23",
+      "activities": ["Formal presentation before guide"],
+      "submissionRequirements": ["Final Presentation Slides"],
+      "scheduledCompletionTarget": 100,
+      "isTimelineMilestone": false
+    },
+    {
+      "id": "evt-final-eval",
+      "title": "Final Internal Evaluation",
+      "category": "evaluation",
+      "startDate": "2027-03-29",
+      "endDate": "2027-04-01",
+      "activities": ["Final internal panel evaluation & viva voce"],
+      "submissionRequirements": ["Complete System Demo & Approved Report"],
+      "scheduledCompletionTarget": 100,
+      "isTimelineMilestone": true
+    },
+    {
+      "id": "evt-final-submission",
+      "title": "Final Document Submission",
+      "category": "submission",
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-08",
+      "activities": ["Submission of final bound project report & deliverables"],
+      "submissionRequirements": ["Signed Bound Project Report & Source Archive"],
+      "scheduledCompletionTarget": 100,
+      "isTimelineMilestone": true
+    }
+  ]
+}
