@@ -17,12 +17,14 @@ export function App() {
   return (
     <main className="w-screen h-screen editorial-mesh grid grid-cols-10 overflow-hidden">
       {/* LEFT SECTION — 70% Editorial Poster Composition */}
-      <div className="col-span-7 h-full px-8 py-6 xl:px-12 xl:py-8 2xl:px-16 2xl:py-12 flex flex-col justify-between min-h-0">
+      <div className="col-span-7 h-full px-8 pt-5 pb-[var(--wallpaper-safe-bottom)] xl:px-12 xl:pt-7 2xl:px-16 2xl:pt-10 flex flex-col gap-3 xl:gap-5 2xl:gap-7 min-h-0">
         <Header schedule={schedule} status={status} isOnline={isOnline} />
 
-        <ActivePhase status={status} />
+        <div className="flex-1 flex flex-col justify-center min-h-0">
+          <ActivePhase status={status} />
+        </div>
 
-        <div className="flex flex-col gap-4 xl:gap-5 shrink-0">
+        <div className="flex flex-col gap-3 xl:gap-4 2xl:gap-6 shrink-0 pb-2 xl:pb-3">
           <ProgressIndicator status={status} />
           <UpcomingDeadlines status={status} />
         </div>

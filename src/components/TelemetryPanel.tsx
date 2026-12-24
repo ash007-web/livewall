@@ -23,24 +23,24 @@ export function TelemetryPanel({ schedule, status }: TelemetryPanelProps) {
   const devTarget = status.mandatoryCompletionCountdown;
 
   return (
-    <aside className="violet-panel text-[#F8F7F5] h-full flex flex-col justify-between pl-10 pr-6 py-6 xl:pl-14 xl:pr-9 xl:py-8 2xl:pl-20 2xl:pr-12 2xl:py-12">
+    <aside className="violet-panel text-[#F8F7F5] h-full flex flex-col justify-between pl-10 pr-6 pt-5 pb-[var(--wallpaper-safe-bottom)] xl:pl-14 xl:pr-9 xl:pt-7 2xl:pl-20 2xl:pr-12 2xl:pt-10">
       {/* Live Digital Clock & Date */}
-      <div className="border-b border-white/20 pb-4 xl:pb-5">
+      <div className="border-b border-white/20 pb-3 xl:pb-4">
         <div className="font-mono text-[11px] xl:text-xs 2xl:text-sm uppercase tracking-[0.14em] text-white/70">
           {status.currentDayName} · {formatDisplayDate(status.currentDateStr)}
         </div>
-        <div className="font-grotesk font-bold tabular-nums tracking-tight leading-none mt-1.5 text-[clamp(2.25rem,3.4vw,5.25rem)]">
+        <div className="font-grotesk font-bold tabular-nums tracking-tight leading-none mt-1 text-[clamp(2.15rem,3.3vw,5.1rem)]">
           {status.currentTimeStr}
         </div>
       </div>
 
       {/* Oversized Phase Countdown */}
-      <div className="border-b border-white/20 py-4 xl:py-6 flex flex-col justify-center">
+      <div className="border-b border-white/20 py-3 xl:py-4 flex flex-col justify-center">
         <div className="font-mono text-[10px] xl:text-xs 2xl:text-sm uppercase tracking-[0.14em] text-white/70">
           Phase Countdown
         </div>
         <div className="flex items-baseline gap-3 mt-1">
-          <span className="font-grotesk font-bold tabular-nums leading-none tracking-tight text-[clamp(3.5rem,5.5vw,8.5rem)]">
+          <span className="font-grotesk font-bold tabular-nums leading-none tracking-tight text-[clamp(3.25rem,5.2vw,8rem)]">
             {String(daysLeftInPhase).padStart(2, '0')}
           </span>
           <span className="font-mono text-xs xl:text-sm 2xl:text-base uppercase tracking-wider text-white/80 leading-tight">
@@ -52,7 +52,7 @@ export function TelemetryPanel({ schedule, status }: TelemetryPanelProps) {
       </div>
 
       {/* Next Scrum Review & Next Evaluation */}
-      <div className="border-b border-white/20 py-4 space-y-4">
+      <div className="border-b border-white/20 py-3 xl:py-4 space-y-3">
         {scrum && (
           <div className="flex items-baseline justify-between gap-3">
             <div className="min-w-0">
@@ -106,7 +106,7 @@ export function TelemetryPanel({ schedule, status }: TelemetryPanelProps) {
       </div>
 
       {/* Mandatory Development Completion */}
-      <div className="pt-3 flex items-baseline justify-between gap-3">
+      <div className="pt-2 pb-2 xl:pb-3 flex items-baseline justify-between gap-3">
         <div>
           <div className="font-mono text-[10px] xl:text-xs uppercase tracking-[0.12em] text-white/65">
             Mandatory 100% Dev

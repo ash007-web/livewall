@@ -10,6 +10,10 @@
 @import "@fontsource/ibm-plex-mono/600.css";
 
 @layer base {
+  :root {
+    --wallpaper-safe-bottom: max(72px, 8vh);
+  }
+
   html,
   body,
   #root {
