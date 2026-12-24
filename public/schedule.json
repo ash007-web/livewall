@@ -43,6 +43,23 @@
       "scheduledCompletionTarget": 25
     },
     {
+      "id": "phase-2b-ui-sprint1",
+      "name": "Phase 3: Basic UI, Scrum 1 & 25% Target",
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-18",
+      "activities": [
+        "Core UI implementation & navigation prototype",
+        "Scrum Review 1 sprint demonstration",
+        "First 25% module implementation"
+      ],
+      "submissionRequirements": [
+        "Basic UI Completion (08 Jan 2027)",
+        "Scrum Review 1 (12 Jan 2027)",
+        "25% Completion Target (18 Jan 2027)"
+      ],
+      "scheduledCompletionTarget": 25
+    },
+    {
       "id": "phase-3-core-dev",
       "name": "Phase 3: Core Development & Interim Review",
       "startDate": "2027-01-19",

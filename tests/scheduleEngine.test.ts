@@ -59,7 +59,7 @@ describe('scheduleEngine', () => {
     }> = [
       { date: '2026-12-22', phaseId: 'phase-1-inception', target: null, state: 'active' },
       { date: '2027-01-04', phaseId: 'phase-2-foundation', target: null, state: 'active' },
-      { date: '2027-01-12', phaseId: null, target: null, state: 'active' },
+      { date: '2027-01-12', phaseId: 'phase-2b-ui-sprint1', target: null, state: 'active' },
       { date: '2027-01-27', phaseId: 'phase-3-core-dev', target: 40, state: 'active' },
       { date: '2027-02-05', phaseId: 'phase-3-core-dev', target: 55, state: 'active' },
       { date: '2027-02-08', phaseId: 'phase-3-core-dev', target: 55, state: 'active' },

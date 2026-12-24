@@ -15,6 +15,7 @@ import {
 } from './dateEngine';
 import {
   calculateTimelineElapsedPercent,
+  getNextCompletionTarget,
   getScheduledCompletionTarget,
 } from './progressEngine';
 
@@ -138,6 +139,10 @@ export function computeProjectStatus(
     currentDateStr,
     schedule
   );
+  const nextCompletionTarget = getNextCompletionTarget(
+    currentDateStr,
+    schedule
+  );
 
   const nearestDeadline = findNextEvent(schedule.events, currentDateStr);
   const nextScrumReview = findNextEvent(
@@ -191,6 +196,7 @@ export function computeProjectStatus(
     overlappingEvents,
     timelineElapsedPercent,
     scheduledCompletionTarget,
+    nextCompletionTarget,
     nearestDeadline,
     nextScrumReview,
     nextEvaluation,

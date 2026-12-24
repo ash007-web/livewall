@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FALLBACK_SCHEDULE } from '../src/data/fallbackSchedule';
 import {
   calculateTimelineElapsedPercent,
+  getNextCompletionTarget,
   getScheduledCompletionTarget,
 } from '../src/lib/progressEngine';
 
@@ -28,5 +29,19 @@ describe('progressEngine', () => {
     expect(getScheduledCompletionTarget('2027-03-01', FALLBACK_SCHEDULE)).toBe(85);
     expect(getScheduledCompletionTarget('2027-03-08', FALLBACK_SCHEDULE)).toBe(95);
     expect(getScheduledCompletionTarget('2027-03-15', FALLBACK_SCHEDULE)).toBe(100);
+  });
+
+  it('determines next upcoming percentage target dynamically', () => {
+    expect(getNextCompletionTarget('2026-12-24', FALLBACK_SCHEDULE)).toEqual({
+      target: 25,
+      date: '2027-01-18',
+      title: '25% Completion Target',
+    });
+    expect(getNextCompletionTarget('2027-01-18', FALLBACK_SCHEDULE)).toEqual({
+      target: 35,
+      date: '2027-01-25',
+      title: '35% Completion Target',
+    });
+    expect(getNextCompletionTarget('2027-04-05', FALLBACK_SCHEDULE)).toBeNull();
   });
 });

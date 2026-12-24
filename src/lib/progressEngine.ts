@@ -43,3 +43,28 @@ export function getScheduledCompletionTarget(
   }
   return target;
 }
+
+/**
+ * Finds the next upcoming percentage-based completion target (> 0) after currentDateStr.
+ */
+export function getNextCompletionTarget(
+  currentDateStr: string,
+  schedule: OfficialSchedule
+): { target: number; date: string; title: string } | null {
+  const upcoming = [...schedule.events]
+    .filter(
+      (evt) =>
+        typeof evt.scheduledCompletionTarget === 'number' &&
+        evt.scheduledCompletionTarget > 0 &&
+        evt.startDate > currentDateStr
+    )
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+  if (upcoming.length === 0) return null;
+  const next = upcoming[0];
+  return {
+    target: next.scheduledCompletionTarget as number,
+    date: next.startDate,
+    title: next.title,
+  };
+}

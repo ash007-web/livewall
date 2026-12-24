@@ -77,6 +77,7 @@ export interface ProjectStatus {
   overlappingEvents: ScheduleEvent[];
   timelineElapsedPercent: number;
   scheduledCompletionTarget: number | null;
+  nextCompletionTarget: { target: number; date: string; title: string } | null;
   nearestDeadline: CountdownInfo | null;
   nextScrumReview: CountdownInfo | null;
   nextEvaluation: CountdownInfo | null;

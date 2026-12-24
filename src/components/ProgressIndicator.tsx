@@ -1,14 +1,18 @@
 import type { ProjectStatus } from '../types/schedule';
+import { formatDisplayDate } from '../lib/dateEngine';
 
 interface ProgressIndicatorProps {
   status: ProjectStatus;
 }
 
 export function ProgressIndicator({ status }: ProgressIndicatorProps) {
-  const targetLabel =
-    status.scheduledCompletionTarget === null
-      ? 'NOT YET SCHEDULED'
-      : `${status.scheduledCompletionTarget}%`;
+  const hasCurrentTarget = status.scheduledCompletionTarget !== null;
+  const targetHeading = hasCurrentTarget ? 'Scheduled Target:' : 'Next Target:';
+  const targetValue = hasCurrentTarget
+    ? `${status.scheduledCompletionTarget}%`
+    : status.nextCompletionTarget
+      ? `${status.nextCompletionTarget.target}% BY ${formatDisplayDate(status.nextCompletionTarget.date).toUpperCase()}`
+      : '—';
 
   return (
     <section className="space-y-2 shrink-0">
@@ -24,10 +28,10 @@ export function ProgressIndicator({ status }: ProgressIndicatorProps) {
 
         <div className="flex items-baseline gap-2">
           <span className="font-semibold text-[#171717]/65">
-            Scheduled Target:
+            {targetHeading}
           </span>
           <span className="font-grotesk font-bold text-xs xl:text-sm 2xl:text-base text-[#171717]">
-            {targetLabel}
+            {targetValue}
           </span>
         </div>
       </div>
