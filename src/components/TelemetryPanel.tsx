@@ -23,7 +23,7 @@ export function TelemetryPanel({ schedule, status }: TelemetryPanelProps) {
   const devTarget = status.mandatoryCompletionCountdown;
 
   return (
-    <aside className="text-[#F8F7F5] h-full flex flex-col justify-between pl-10 pr-6 pt-5 pb-[var(--wallpaper-safe-bottom)] xl:pl-14 xl:pr-9 xl:pt-7 2xl:pl-20 2xl:pr-12 2xl:pt-10">
+    <aside className="violet-panel text-[#F8F7F5] h-full flex flex-col justify-between pl-10 pr-6 pt-5 pb-[var(--wallpaper-safe-bottom)] xl:pl-14 xl:pr-9 xl:pt-7 2xl:pl-20 2xl:pr-12 2xl:pt-10">
       {/* Live Digital Clock & Date */}
       <div className="border-b border-white/20 pb-3 xl:pb-4">
         <div className="font-mono text-[11px] xl:text-xs 2xl:text-sm uppercase tracking-[0.14em] text-white/70">
