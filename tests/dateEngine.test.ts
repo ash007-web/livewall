@@ -42,10 +42,11 @@ describe('dateEngine', () => {
   it('classifies deadline urgency according to specification', () => {
     expect(classifyUrgency(-1)).toBe('past');
     expect(classifyUrgency(0)).toBe('due_today');
-    expect(classifyUrgency(1)).toBe('approaching');
+    expect(classifyUrgency(1)).toBe('urgent');
+    expect(classifyUrgency(2)).toBe('approaching');
     expect(classifyUrgency(3)).toBe('approaching');
     expect(classifyUrgency(4)).toBe('upcoming');
     expect(classifyUrgency(7)).toBe('upcoming');
-    expect(classifyUrgency(8)).toBe('normal');
+    expect(classifyUrgency(8)).toBe('standard');
   });
 });

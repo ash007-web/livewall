@@ -139,12 +139,19 @@ export function calculateProjectWeek(
 }
 
 /**
- * Classifies deadline urgency based on days remaining.
+ * Classifies deadline urgency based on days remaining:
+ * - > 7 days: standard
+ * - 4-7 days: upcoming
+ * - 2-3 days: approaching
+ * - 1 day: urgent
+ * - 0 days: due_today
+ * - < 0 days: past
  */
 export function classifyUrgency(daysRemaining: number): DeadlineUrgency {
   if (daysRemaining < 0) return 'past';
   if (daysRemaining === 0) return 'due_today';
+  if (daysRemaining === 1) return 'urgent';
   if (daysRemaining <= 3) return 'approaching';
   if (daysRemaining <= 7) return 'upcoming';
-  return 'normal';
+  return 'standard';
 }

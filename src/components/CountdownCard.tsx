@@ -11,9 +11,10 @@ interface CountdownCardProps {
 
 const URGENCY_BADGE: Record<DeadlineUrgency, { text: string; classes: string }> = {
   due_today: { text: 'DUE TODAY', classes: 'bg-rose-500 text-white' },
+  urgent: { text: 'TOMORROW', classes: 'bg-[#FFBE00] text-black' },
   approaching: { text: 'APPROACHING', classes: 'bg-[#FFBE00] text-black' },
   upcoming: { text: 'UPCOMING', classes: 'bg-sky-300 text-black' },
-  normal: { text: 'ON TRACK', classes: 'bg-emerald-300 text-black' },
+  standard: { text: 'ON TRACK', classes: 'bg-emerald-300 text-black' },
   past: { text: 'PAST', classes: 'bg-neutral-300 text-black' },
 };
 

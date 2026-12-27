@@ -18,6 +18,7 @@ import {
   getNextCompletionTarget,
   getScheduledCompletionTarget,
 } from './progressEngine';
+import { computeDailyPriority } from './priorityEngine';
 
 /**
  * Runtime validation for schedule.json.
@@ -39,23 +40,115 @@ export function isValidOfficialSchedule(data: unknown): data is OfficialSchedule
 }
 
 /**
- * Computes CountdownInfo for a single event relative to currentDateStr.
- * For ongoing multi-day events (startDate <= current <= endDate), daysRemaining is 0 (Due today / Ongoing).
+ * Computes CountdownInfo for a single-day or multi-day event relative to currentDateStr.
+ * Handles UPCOMING, STARTS TODAY, ONGOING (DAY X/Y), ENDS TOMORROW, ENDS TODAY, and PAST.
  */
 export function buildCountdown(
   event: ScheduleEvent,
   currentDateStr: string
 ): CountdownInfo {
+  const isMultiDay = event.startDate !== event.endDate;
   const isOngoing = isDateInRange(currentDateStr, event.startDate, event.endDate);
-  const daysRemaining = isOngoing
-    ? 0
-    : diffCalendarDays(currentDateStr, event.startDate);
+
+  if (currentDateStr > event.endDate) {
+    const pastDays = diffCalendarDays(currentDateStr, event.endDate);
+    return {
+      event,
+      daysRemaining: pastDays,
+      urgency: 'past',
+      isOngoing: false,
+      windowState: 'past',
+      shortLabel: 'PAST',
+      detailLabel: 'PAST',
+    };
+  }
+
+  if (!isMultiDay) {
+    const daysRemaining = diffCalendarDays(currentDateStr, event.startDate);
+    const urgency = classifyUrgency(daysRemaining);
+    const shortLabel =
+      daysRemaining === 0
+        ? 'TODAY'
+        : daysRemaining === 1
+          ? 'TOMORROW'
+          : `${daysRemaining}D`;
+    const detailLabel = shortLabel;
+    return {
+      event,
+      daysRemaining,
+      urgency,
+      isOngoing,
+      windowState: daysRemaining === 0 ? 'starts_today' : 'upcoming',
+      shortLabel,
+      detailLabel,
+    };
+  }
+
+  // Multi-day window logic
+  if (isOngoing) {
+    const totalDays = diffCalendarDays(event.startDate, event.endDate) + 1;
+    const currentDay = diffCalendarDays(event.startDate, currentDateStr) + 1;
+    const daysToEnd = diffCalendarDays(currentDateStr, event.endDate);
+
+    if (daysToEnd === 0) {
+      return {
+        event,
+        daysRemaining: 0,
+        urgency: 'due_today',
+        isOngoing: true,
+        windowState: 'ends_today',
+        shortLabel: 'ENDS TODAY',
+        detailLabel: 'ENDS TODAY',
+      };
+    }
+    if (daysToEnd === 1) {
+      return {
+        event,
+        daysRemaining: 0,
+        urgency: 'urgent',
+        isOngoing: true,
+        windowState: 'ends_tomorrow',
+        shortLabel: 'ENDS TOMORROW',
+        detailLabel: 'ENDS TOMORROW',
+      };
+    }
+    if (currentDay === 1) {
+      return {
+        event,
+        daysRemaining: 0,
+        urgency: 'due_today',
+        isOngoing: true,
+        windowState: 'starts_today',
+        shortLabel: 'STARTS TODAY',
+        detailLabel: 'STARTS TODAY',
+      };
+    }
+    return {
+      event,
+      daysRemaining: 0,
+      urgency: 'due_today',
+      isOngoing: true,
+      windowState: 'ongoing',
+      shortLabel: `DAY ${currentDay}/${totalDays}`,
+      detailLabel: `ONGOING · DAY ${currentDay}/${totalDays}`,
+    };
+  }
+
+  // Upcoming multi-day window
+  const daysToStart = diffCalendarDays(currentDateStr, event.startDate);
+  const urgency = classifyUrgency(daysToStart);
+  const shortLabel = daysToStart === 1 ? 'TOMORROW' : `${daysToStart}D`;
+  const detailLabel =
+    daysToStart === 1 ? 'STARTS TOMORROW' : `STARTS IN ${daysToStart} DAYS`;
 
   return {
     event,
-    daysRemaining,
-    urgency: classifyUrgency(daysRemaining),
-    isOngoing,
+    daysRemaining: daysToStart,
+    urgency,
+    isOngoing: false,
+    windowState: 'upcoming',
+    shortLabel,
+    detailLabel,
   };
 }
 
@@ -167,17 +260,16 @@ export function computeProjectStatus(
     (e) => e.category === 'submission'
   );
   const finalSubmissionCountdown = finalSubEvent
-    ? {
-        ...buildCountdown(finalSubEvent, currentDateStr),
-        daysRemaining: Math.max(
-          0,
-          diffCalendarDays(currentDateStr, schedule.finalSubmissionDate)
-        ),
-        urgency: classifyUrgency(
-          diffCalendarDays(currentDateStr, schedule.finalSubmissionDate)
-        ),
-      }
+    ? buildCountdown(finalSubEvent, currentDateStr)
     : null;
+
+  const dailyPriority = computeDailyPriority(
+    schedule,
+    currentDateStr,
+    activePhases,
+    overlappingEvents,
+    nearestDeadline
+  );
 
   const upcomingDeadlines = [...schedule.events]
     .filter((e) => e.endDate >= currentDateStr)
@@ -193,6 +285,7 @@ export function computeProjectStatus(
     projectState,
     activePhases,
     overlappingEvents,
+    dailyPriority,
     timelineElapsedPercent,
     scheduledCompletionTarget,
     nextCompletionTarget,

@@ -6,11 +6,26 @@ export type EventCategory =
   | 'phase';
 
 export type DeadlineUrgency =
-  | 'normal'
+  | 'standard'
   | 'upcoming'
   | 'approaching'
+  | 'urgent'
   | 'due_today'
   | 'past';
+
+export type WindowState =
+  | 'upcoming'
+  | 'starts_today'
+  | 'ongoing'
+  | 'ends_tomorrow'
+  | 'ends_today'
+  | 'past';
+
+export interface DailyPriority {
+  primary: string;
+  supporting: string | null;
+  urgency: DeadlineUrgency;
+}
 
 export interface ScheduleEvent {
   id: string;
@@ -64,6 +79,9 @@ export interface CountdownInfo {
   daysRemaining: number;
   urgency: DeadlineUrgency;
   isOngoing: boolean;
+  windowState: WindowState;
+  shortLabel: string;
+  detailLabel: string;
 }
 
 export interface ProjectStatus {
@@ -75,6 +93,7 @@ export interface ProjectStatus {
   projectState: 'before_start' | 'active' | 'post_completion';
   activePhases: ProjectPhase[];
   overlappingEvents: ScheduleEvent[];
+  dailyPriority: DailyPriority;
   timelineElapsedPercent: number;
   scheduledCompletionTarget: number | null;
   nextCompletionTarget: { target: number; date: string; title: string } | null;

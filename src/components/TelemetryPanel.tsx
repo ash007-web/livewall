@@ -7,8 +7,10 @@ interface TelemetryPanelProps {
 }
 
 function urgencyAccent(urgency: DeadlineUrgency | undefined): string {
-  if (urgency === 'due_today') return 'text-rose-300';
-  if (urgency === 'approaching') return 'text-amber-300';
+  if (urgency === 'due_today') return 'text-rose-200';
+  if (urgency === 'urgent') return 'text-amber-300';
+  if (urgency === 'approaching') return 'text-amber-200';
+  if (urgency === 'upcoming') return 'text-[#EDE9F4]';
   return 'text-white';
 }
 
@@ -71,7 +73,7 @@ export function TelemetryPanel({ schedule, status }: TelemetryPanelProps) {
                 scrum.urgency
               )}`}
             >
-              {scrum.isOngoing ? 'TODAY' : `${scrum.daysRemaining}D`}
+              {scrum.shortLabel}
             </div>
           </div>
         )}
@@ -97,9 +99,7 @@ export function TelemetryPanel({ schedule, status }: TelemetryPanelProps) {
                 evalOrDeadline.urgency
               )}`}
             >
-              {evalOrDeadline.isOngoing
-                ? 'TODAY'
-                : `${evalOrDeadline.daysRemaining}D`}
+              {evalOrDeadline.shortLabel}
             </div>
           </div>
         )}

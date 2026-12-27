@@ -83,4 +83,92 @@ describe('scheduleEngine', () => {
       expect(status.activePhases[0]?.id ?? null).toBe(c.phaseId);
     }
   });
+
+  it('handles multi-day evaluation window states accurately', () => {
+    const interimEval = FALLBACK_SCHEDULE.events.find(
+      (e) => e.id === 'evt-interim-eval'
+    )!;
+
+    // 5 days before 2027-02-05 -> 2027-01-31
+    const upcoming = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-01-31T10:00:00+05:30')
+    ).nextEvaluation!;
+    expect(upcoming.windowState).toBe('upcoming');
+    expect(upcoming.detailLabel).toBe('STARTS IN 5 DAYS');
+
+    // First day: 2027-02-05
+    const startsToday = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-02-05T10:00:00+05:30')
+    ).nextEvaluation!;
+    expect(startsToday.windowState).toBe('starts_today');
+    expect(startsToday.shortLabel).toBe('STARTS TODAY');
+
+    // Middle day: 2027-02-07 (Day 3/5)
+    const ongoing = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-02-07T10:00:00+05:30')
+    ).nextEvaluation!;
+    expect(ongoing.windowState).toBe('ongoing');
+    expect(ongoing.detailLabel).toBe('ONGOING · DAY 3/5');
+
+    // Day before end: 2027-02-08
+    const endsTomorrow = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-02-08T10:00:00+05:30')
+    ).nextEvaluation!;
+    expect(endsTomorrow.windowState).toBe('ends_tomorrow');
+    expect(endsTomorrow.shortLabel).toBe('ENDS TOMORROW');
+
+    // Final day: 2027-02-09
+    const endsToday = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-02-09T10:00:00+05:30')
+    ).nextEvaluation!;
+    expect(endsToday.windowState).toBe('ends_today');
+    expect(endsToday.shortLabel).toBe('ENDS TODAY');
+
+    // After window ends: 2027-02-10
+    const afterEnd = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-02-10T10:00:00+05:30')
+    );
+    expect(afterEnd.upcomingDeadlines.some((d) => d.event.id === interimEval.id)).toBe(false);
+  });
+
+  it('computes daily priority and single-day urgency labels across key dates', () => {
+    // 07 Jan 2027 -> 1 day before Basic UI Completion -> TOMORROW
+    const jan7 = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-01-07T10:00:00+05:30')
+    );
+    expect(jan7.nearestDeadline?.shortLabel).toBe('TOMORROW');
+    expect(jan7.nearestDeadline?.urgency).toBe('urgent');
+    expect(jan7.dailyPriority.primary).toContain('Basic UI Completion');
+
+    // 08 Jan 2027 -> Basic UI Completion TODAY
+    const jan8 = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-01-08T10:00:00+05:30')
+    );
+    expect(jan8.nearestDeadline?.shortLabel).toBe('TODAY');
+    expect(jan8.dailyPriority.urgency).toBe('due_today');
+
+    // 12 Jan 2027 -> Scrum Review 1 TODAY
+    const jan12 = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-01-12T10:00:00+05:30')
+    );
+    expect(jan12.dailyPriority.primary).toBe('Scrum Review 1');
+    expect(jan12.dailyPriority.urgency).toBe('due_today');
+
+    // Midnight rollover in IST (2027-01-07T18:31:00Z == 2027-01-08T00:01:00+05:30)
+    const rollover = computeProjectStatus(
+      FALLBACK_SCHEDULE,
+      new Date('2027-01-07T18:31:00Z')
+    );
+    expect(rollover.currentDateStr).toBe('2027-01-08');
+    expect(rollover.dailyPriority.primary).toBe('Basic UI Completion');
+  });
 });

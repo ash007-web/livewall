@@ -9,9 +9,11 @@ interface UpcomingDeadlinesProps {
 const TARGET_SPEED_PX_PER_SEC = 30;
 
 function getUrgencyTextClass(urgency: DeadlineUrgency): string {
-  if (urgency === 'due_today') return 'text-[#DC2626]';
-  if (urgency === 'approaching') return 'text-[#D97706]';
-  return 'text-[#703BF1]';
+  if (urgency === 'due_today') return 'text-[#DC2626] font-extrabold';
+  if (urgency === 'urgent') return 'text-[#D97706] font-extrabold';
+  if (urgency === 'approaching') return 'text-[#B45309] font-bold';
+  if (urgency === 'upcoming') return 'text-[#5422C1] font-bold';
+  return 'text-[#703BF1] font-bold';
 }
 
 function MilestoneItem({
@@ -31,8 +33,8 @@ function MilestoneItem({
         <span className="font-semibold text-[#171717]/80 truncate">
           {formatDateRange(item.event.startDate, item.event.endDate)}
         </span>
-        <span className={`font-bold shrink-0 ${urgencyColor}`}>
-          {item.isOngoing ? 'TODAY' : `${item.daysRemaining}D`}
+        <span className={`shrink-0 ${urgencyColor}`}>
+          {item.shortLabel}
         </span>
       </div>
 
