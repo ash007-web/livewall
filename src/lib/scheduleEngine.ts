@@ -182,7 +182,6 @@ export function computeProjectStatus(
   const upcomingDeadlines = [...schedule.events]
     .filter((e) => e.endDate >= currentDateStr)
     .sort((a, b) => a.startDate.localeCompare(b.startDate))
-    .slice(0, 5)
     .map((e) => buildCountdown(e, currentDateStr));
 
   return {
